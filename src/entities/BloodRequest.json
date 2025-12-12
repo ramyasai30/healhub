@@ -1,0 +1,79 @@
+{
+  "name": "BloodRequest",
+  "type": "object",
+  "properties": {
+    "requester_id": {
+      "type": "string",
+      "description": "ID of the user requesting blood"
+    },
+    "requester_name": {
+      "type": "string"
+    },
+    "requester_phone": {
+      "type": "string"
+    },
+    "blood_group": {
+      "type": "string",
+      "enum": [
+        "A+",
+        "A-",
+        "B+",
+        "B-",
+        "AB+",
+        "AB-",
+        "O+",
+        "O-"
+      ]
+    },
+    "urgency": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "urgent",
+        "normal"
+      ],
+      "default": "normal"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "address": {
+          "type": "string"
+        }
+      }
+    },
+    "hospital_name": {
+      "type": "string"
+    },
+    "units_needed": {
+      "type": "number",
+      "default": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "fulfilled",
+        "cancelled"
+      ],
+      "default": "active"
+    },
+    "donor_id": {
+      "type": "string",
+      "description": "ID of donor who accepted"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "blood_group",
+    "location"
+  ]
+}

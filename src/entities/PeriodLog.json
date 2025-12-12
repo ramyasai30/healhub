@@ -1,0 +1,47 @@
+{
+  "name": "PeriodLog",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "cycle_length": {
+      "type": "number",
+      "description": "Days between cycles"
+    },
+    "flow_intensity": {
+      "type": "string",
+      "enum": [
+        "light",
+        "moderate",
+        "heavy"
+      ],
+      "default": "moderate"
+    },
+    "symptoms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Symptoms experienced"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "notification_sent": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "start_date"
+  ]
+}
